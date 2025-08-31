@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap Front-End</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 5px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            height: 30px;
+            border-radius: 50px;
+            width: 0%;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .roadmap {
+            display: grid;
+            gap: 30px;
+        }
+
+        .tech-section {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .tech-section:nth-child(1) { animation-delay: 0.1s; }
+        .tech-section:nth-child(2) { animation-delay: 0.2s; }
+        .tech-section:nth-child(3) { animation-delay: 0.3s; }
+        .tech-section:nth-child(4) { animation-delay: 0.4s; }
+
+        .tech-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .tech-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #f0f0f0;
+        }
+
+        .tech-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-right: 20px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .html-icon { background: linear-gradient(135deg, #e44d26, #f16529); }
+        .css-icon { background: linear-gradient(135deg, #264de4, #2965f1); }
+        .js-icon { background: linear-gradient(135deg, #f7df1e, #f7c41e); color: #333; }
+        .node-icon { background: linear-gradient(135deg, #339933, #43853d); }
+
+        .tech-title h2 {
+            color: #333;
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .tech-level {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .topic-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .topic-card:hover {
+            background: #e8f5e9;
+            transform: translateX(5px);
+        }
+
+        .topic-card h3 {
+            color: #333;
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .checklist li {
+            padding: 8px 0;
+            color: #555;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .checklist li:hover {
+            color: #333;
+            transform: translateX(5px);
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox:checked + span {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .resources {
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
+        }
+
+        .resources h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .resource-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .resource-link {
+            padding: 8px 15px;
+            background: white;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #667eea;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .resource-link:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .timeline {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3e0;
+            border-radius: 12px;
+            border-left: 4px solid #ff9800;
+        }
+
+        .timeline strong {
+            color: #e65100;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2em; }
+            .tech-section { padding: 20px; }
+            .topics-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Seu Roadmap Front-End</h1>
+            <p>Do básico ao avançado - Marque seu progresso!</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0%</div>
+        </div>
+
+        <div class="roadmap">
+            <!-- HTML5 Section -->
+            <div class="tech-section">
+                <div class="tech-header">
+                    <div class="tech-icon html-icon">HTML</div>
+                    <div class="tech-title">
+                        <h2>HTML5</h2>
+                        <span class="tech-level">Fundação - 3-4 semanas</span>
+                    </div>
+                </div>
+
+                <div class="topics-grid">
+                    <div class="topic-card">
+                        <h3>📝 Semântica Avançada</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>Tags semânticas (header, nav, main)</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>SEO e meta tags</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Microdata e Schema.org</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-card">
+                        <h3>📱 Formulários Modernos</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>Validação nativa</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Novos tipos de input</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Acessibilidade (ARIA)</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-card">
+                        <h3>🎥 Multimídia</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>Video e Audio API</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Canvas básico</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>SVG inline</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="resources">
+                    <h4>📚 Recursos Recomendados:</h4>
+                    <div class="resource-links">
+                        <a href="#" class="resource-link">MDN Web Docs</a>
+                        <a href="#" class="resource-link">W3Schools HTML5</a>
+                        <a href="#" class="resource-link">HTML5 Rocks</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSS3 Section -->
+            <div class="tech-section">
+                <div class="tech-header">
+                    <div class="tech-icon css-icon">CSS</div>
+                    <div class="tech-title">
+                        <h2>CSS3</h2>
+                        <span class="tech-level">Estilização - 4-5 semanas</span>
+                    </div>
+                </div>
+
+                <div class="topics-grid">
+                    <div class="topic-card">
+                        <h3>🎨 Layout Moderno</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>Flexbox completo</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>CSS Grid avançado</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Container Queries</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-card">
+                        <h3>✨ Animações</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>Transitions</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Keyframes animations</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Performance (will-change)</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-card">
+                        <h3>📐 Preprocessadores</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>Sass/SCSS básico</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Variáveis e mixins</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>BEM methodology</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-card">
+                        <h3>📱 Responsivo</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>Mobile-first design</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Media queries avançadas</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Viewport units</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="resources">
+                    <h4>📚 Recursos Recomendados:</h4>
+                    <div class="resource-links">
+                        <a href="#" class="resource-link">CSS Tricks</a>
+                        <a href="#" class="resource-link">Flexbox Froggy</a>
+                        <a href="#" class="resource-link">Grid Garden</a>
+                        <a href="#" class="resource-link">Kevin Powell YT</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JavaScript Section -->
+            <div class="tech-section">
+                <div class="tech-header">
+                    <div class="tech-icon js-icon">JS</div>
+                    <div class="tech-title">
+                        <h2>JavaScript</h2>
+                        <span class="tech-level">Lógica - 6-8 semanas</span>
+                    </div>
+                </div>
+
+                <div class="topics-grid">
+                    <div class="topic-card">
+                        <h3>🔧 Fundamentos Sólidos</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>Closures e Scope</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>This e Bind</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Event Loop</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-card">
+                        <h3>🚀 ES6+ Moderno</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>Arrow functions</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Destructuring</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Spread/Rest operators</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Template literals</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-card">
+                        <h3>⚡ Assíncrono</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>Promises</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Async/Await</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Fetch API</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Error handling</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-card">
+                        <h3>🏗️ DOM & Browser</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>Manipulação DOM eficiente</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Event delegation</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Local/Session Storage</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Web APIs básicas</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-card">
+                        <h3>📦 Módulos</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>ES6 Modules</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Import/Export</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>NPM básico</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-card">
+                        <h3>🎯 Projetos Práticos</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>Todo List interativo</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Consumir API pública</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Jogo simples</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="resources">
+                    <h4>📚 Recursos Recomendados:</h4>
+                    <div class="resource-links">
+                        <a href="#" class="resource-link">JavaScript.info</a>
+                        <a href="#" class="resource-link">FreeCodeCamp</a>
+                        <a href="#" class="resource-link">JavaScript30</a>
+                        <a href="#" class="resource-link">Eloquent JavaScript</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Node.js Section -->
+            <div class="tech-section">
+                <div class="tech-header">
+                    <div class="tech-icon node-icon">Node</div>
+                    <div class="tech-title">
+                        <h2>Node.js</h2>
+                        <span class="tech-level">Backend - 4-6 semanas</span>
+                    </div>
+                </div>
+
+                <div class="topics-grid">
+                    <div class="topic-card">
+                        <h3>🔌 Fundamentos</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>NPM avançado</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Módulos nativos</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>File System</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Process e Environment</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-card">
+                        <h3>🌐 Express.js</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>Rotas e middlewares</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>REST API básica</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Autenticação JWT</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>CORS e segurança</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-card">
+                        <h3>💾 Banco de Dados</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>MongoDB básico</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Mongoose ODM</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>CRUD operations</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-card">
+                        <h3>🚀 Deploy</h3>
+                        <ul class="checklist">
+                            <li><input type="checkbox" class="checkbox"><span>Variáveis de ambiente</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>Heroku/Vercel</span></li>
+                            <li><input type="checkbox" class="checkbox"><span>PM2 básico</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline">
+                    <strong>⏱️ Dica de Tempo:</strong> Dedique pelo menos 2 horas diárias. Foque em uma tecnologia por vez, mas revise as anteriores regularmente!
+                </div>
+
+                <div class="resources">
+                    <h4>📚 Recursos Recomendados:</h4>
+                    <div class="resource-links">
+                        <a href="#" class="resource-link">NodeSchool.io</a>
+                        <a href="#" class="resource-link">Express Docs</a>
+                        <a href="#" class="resource-link">Net Ninja Node</a>
+                        <a href="#" class="resource-link">Node Best Practices</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Função para calcular e atualizar a barra de progresso
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.checkbox');
+            const checkedBoxes = document.querySelectorAll('.checkbox:checked');
+            const percentage = Math.round((checkedBoxes.length / checkboxes.length) * 100);
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+            
+            // Salvar progresso no localStorage
+            saveProgress();
+        }
+
+        // Salvar estado dos checkboxes
+        function saveProgress() {
+            const checkboxes = document.querySelectorAll('.checkbox');
+            const progress = [];
+            checkboxes.forEach((checkbox, index) => {
+                progress.push(checkbox.checked);
+            });
+            // Note: localStorage não funciona no ambiente Claude.ai
+            // Este código funcionaria em um ambiente web normal
+            try {
+                // localStorage.setItem('frontendProgress', JSON.stringify(progress));
+            } catch(e) {
+                // Silently fail in Claude.ai environment
+            }
+        }
+
+        // Carregar progresso salvo
+        function loadProgress() {
+            try {
+                // const saved = localStorage.getItem('frontendProgress');
+                // if (saved) {
+                //     const progress = JSON.parse(saved);
+                //     const checkboxes = document.querySelectorAll('.checkbox');
+                //     checkboxes.forEach((checkbox, index) => {
+                //         if (progress[index]) {
+                //             checkbox.checked = true;
+                //         }
+                //     });
+                //     updateProgress();
+                // }
+            } catch(e) {
+                // Silently fail in Claude.ai environment
+            }
+        }
+
+        // Adicionar event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('.checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateProgress);
+            });
+            
+            // Carregar progresso ao iniciar
+            loadProgress();
+            
+            // Animação inicial da barra de progresso
+            setTimeout(updateProgress, 500);
+        });
+
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
